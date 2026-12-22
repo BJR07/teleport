@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>teleport</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="./static/style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <div class="brand">
+
+                <div class="logo">T</div>
+
+                <div>
+                    <h1>TelePort</h1>
+                    <p></p>
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <button id="openAddModalBtn" class="btn btn-dark">
+                    + Add Product
+                </button>
+
+                <button id="openCartBtn" class="btn btn-primary">
+                    🛒 Cart
+                    <span id="cartBadge">0</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-container">
+
+        <!-- Status Banner -->
+
+        <div id="statusBanner" class="status-banner">
+
+            <p id="statusBannerText">
+                Welcome to TelePort! Explore our products.
+            </p>
+
+            <button id="dismissBannerBtn" class="dismiss-btn">
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Products</p>
+                <h2 id="statTotalProducts">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Categories</p>
+                <h2 id="statCategories">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Price</p>
+                <h2 id="statAvgPrice">₹0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Cart Value</p>
+                <h2 id="statCartValue">₹0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- ================= SEARCH AND FILTER ================= -->
+
+        <section class="toolbar">
+
+            <div class="search-box">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search products..."
+                >
+
+            </div>
+
+            <div class="filter-controls">
+
+                <select id="categoryFilter">
+
+                    <option value="">For You</option>
+                    <option value="">Fashion</option>
+                    <option value="">Mobiles</option>
+                    <option value="">Electronics</option>
+                    <option value="">Beauty</option>
+                    <option value="">Sports</option>
+                    <option value="">furniture</option>
+                    <option value="">Food</option>
+                </select>
+
+                <select id="sortSelect">
+
+                    <option value="">Sort By</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+
+                </select>
+
+                <button id="reloadApiBtn" class="btn btn-outline">
+                    ↻ Reload
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PRODUCTS ================= -->
+
+        <section class="products-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Our Products</h2>
+                </div>
+
+            </div>
+
+            <!-- Products will be added using JavaScript -->
+<div class="product-grid">
+
+    
+    
+</div>
+
+            </div>
+
+
+            <!-- Empty State -->
+
+            <div id="emptyState" class="empty-state hidden">
+
+                <div class="empty-icon">📦</div>
+
+                <h3>No Products Found</h3>
+
+                <p>Try changing your search or filters.</p>
+
+                <button id="resetFiltersBtn" class="btn btn-primary">
+                    Reset Filters
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+        </div>
+
+    </footer> 
+
+
+    <!-- ================= CART OVERLAY ================= -->
+
+    <div id="cartOverlay" class="overlay hidden"></div>
+
+
+    <!-- ================= CART DRAWER ================= -->
+
+    <aside id="cartDrawer" class="cart-drawer">
+
+        <div class="cart-header">
+
+            <div>
+                <h2>Your Cart</h2>
+                <p><span id="cartItemCount">0</span> items</p>
+            </div>
+
+            <button id="closeCartBtn" class="close-btn">
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- Cart Items -->
+
+        <div id="cartItemsList" class="cart-items">
+
+            <p class="cart-empty-message">
+                Your cart is empty.
+            </p>
+
+        </div>
+
+
+        <!-- Cart Footer -->
+
+        <div class="cart-footer">
+
+            <div class="cart-summary">
+
+                <div>
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">₹0</span>
+                </div>
+
+                <div>
+                    <span>Discount</span>
+                    <span id="cartDiscount">₹0</span>
+                </div>
+
+                <div class="total-row">
+                    <strong>Total</strong>
+                    <strong id="cartFinalTotal">₹0</strong>
+                </div>
+
+            </div>
+
+            <button id="checkoutBtn" class="btn btn-primary btn-full">
+                Checkout
+            </button>
+
+            <button id="clearCartBtn" class="btn btn-outline btn-full">
+                Clear Cart
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= PRODUCT MODAL ================= -->
+
+    <div id="productModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="modalTitle">Add Product</h2>
+                    <p id="modalSubtitle">Enter product details below.</p>
+                </div>
+
+                <button id="closeProductModalBtn" class="close-btn">
+                    ×
+                </button>
+
+            </div>
+
+
+            <!-- Product Form -->
+
+            <form id="productForm">
+
+                <input type="hidden" id="editProductId">
+
+
+                <div class="form-group">
+
+                    <label for="inputTitle">Product Name</label>
+
+                    <input
+                        type="text"
+                        id="inputTitle"
+                        placeholder="Enter product name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="inputPrice">Price</label>
+
+                        <input
+                            type="number"
+                            id="inputPrice"
+                            placeholder="Enter price"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="inputCategory">Category</label>
+
+                        <input
+                            type="text"
+                            id="inputCategory"
+                            placeholder="Enter category"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="inputBrand">Brand</label>
+
+                    <input
+                        type="text"
+                        id="inputBrand"
+                        placeholder="Enter brand"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="inputRating">Rating</label>
+
+                    <input
+                        type="number"
+                        id="inputRating"
+                        placeholder="Enter rating"
+                        min="0"
+                        max="5"
+                        step="0.1"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="inputThumbnail">Product Image URL</label>
+
+                    <input
+                        type="url"
+                        id="inputThumbnail"
+                        placeholder="Enter image URL"
+                    >
+
+                </div>
+
+
+                <p id="formErrorMsg" class="error-message hidden"></p>
+
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        id="cancelProductModalBtn"
+                        class="btn btn-outline"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="submitProductBtn"
+                        class="btn btn-primary"
+                    >
+                        Save Product
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= DELETE CONFIRMATION MODAL ================= -->
+
+    <div id="confirmModal" class="modal hidden">
+
+        <div class="modal-content confirm-content">
+
+            <div class="warning-icon">
+                !
+            </div>
+
+            <h2>Delete Product?</h2>
+
+            <p id="confirmDeleteText">
+                Are you sure you want to delete this product?
+            </p>
+
+            <div class="form-actions">
+
+                <button id="cancelDeleteBtn" class="btn btn-outline">
+                    Cancel
+                </button>
+
+                <button id="confirmDeleteBtn" class="btn btn-danger">
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="./static/script.js"></script>
+
+
+</body>
+
+</html>
